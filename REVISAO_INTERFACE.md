@@ -21,7 +21,7 @@ Escopo: aplicação React local, sem backend. Revisão de código, estilos e tes
 
 A suíte cobre login dos dois perfis, histórico, permissões, temas, logout, reservas e conflitos, cadastros, vínculos, pagamentos, filtros, CSV, contato, falhas de armazenamento e foco dos modais. Os testes usam DOM simulado; não comprovam a aparência.
 
-Resultado desta revisão: 55 testes aprovados, build TypeScript/Vite aprovado e lint sem avisos.
+Resultado desta revisão: 62 testes aprovados, build TypeScript/Vite aprovado e lint sem avisos.
 
 ## Conferência manual ainda necessária
 
@@ -41,4 +41,4 @@ Após a revisão funcional, o dashboard passou a abrir com agenda, próximas res
 
 Descrições e estados vazios agora orientam a próxima ação e distinguem filtros sem resultados, ausência de registros e ausência de reservas futuras. A contagem do restante do dia tem teste próprio para horários passados e separação por perfil.
 
-Validação dessa etapa: 56 testes aprovados. A conferência visual dessas mudanças em desktop/celular e nos dois temas continua pendente; não foi possível avaliar capturas de um navegador real.
+Validação dessa etapa: 62 testes aprovados. A conferência visual dessas mudanças em desktop/celular e nos dois temas continua pendente; não foi possível avaliar capturas de um navegador real.

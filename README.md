@@ -96,6 +96,8 @@ O contato acompanha atualizações entre abas sem substituir edições em andame
 
 Os testes em `react-app/src/` cobrem componentes, integração entre telas, autenticação, datas, persistência, permissões, reservas, cadastros, pagamentos, filtros, CSV e foco dos modais. Build e lint complementam a verificação.
 
+O GitHub Actions executa testes, lint e build em pull requests e pushes, usando Node.js 24.
+
 Na revisão baseada nas planilhas: **62 testes aprovados**, build aprovado e lint sem avisos. HTML, JavaScript, CSS e logo foram conferidos via HTTP no preview; `dist/` não contém a ponte antiga.
 
 A conferência visual em navegador real ainda está pendente: o navegador integrado não estava disponível na conclusão da migração. Os testes usam DOM simulado e não comprovam aparência ou responsividade.
