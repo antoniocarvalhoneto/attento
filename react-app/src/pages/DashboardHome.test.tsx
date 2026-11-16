@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { DashboardHome } from './DashboardHome'
 import type { DashboardSnapshot } from '../services/dashboard'
@@ -57,7 +57,7 @@ test('listas vazias não geram barras inválidas e atualização externa não re
   expect(await screen.findByText('Nenhuma reserva nesta semana.')).toBeVisible()
   expect(screen.getByText('Nenhuma conta cadastrada.')).toBeVisible()
   expect(document.querySelectorAll('[style*="NaN"]')).toHaveLength(0)
-  expect(window.scrollTo).toHaveBeenCalledTimes(1)
+  await waitFor(() => expect(window.scrollTo).toHaveBeenCalledTimes(1))
   await act(async () => window.dispatchEvent(new Event('focus')))
   expect(window.scrollTo).toHaveBeenCalledTimes(1)
   const count = vi.mocked(api.readDashboard).mock.calls.length
