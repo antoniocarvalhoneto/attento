@@ -5,13 +5,16 @@ import { createAuth } from './auth'
 import { readData, reserveSlot } from './repository'
 
 test('instala oito salas e preserva dados anteriores sem duplicar importação', () => {
-  localStorage.setItem('app_rooms', JSON.stringify([{ id: 'custom', name: 'Minha sala' }, { id: 'room_1', name: 'Sala 01' }]))
+  localStorage.setItem('app_rooms', JSON.stringify([
+    { id: 'custom', name: 'Minha sala', unitId: 'horizonte', capacity: null, status: 'disponivel', description: '' },
+    { id: 'room_1', name: 'Sala 01', unitId: 'horizonte', capacity: null, status: 'disponivel', description: '' },
+  ]))
   localStorage.setItem('app_schedules', JSON.stringify([{ id: 'saved' }]))
   localStorage.setItem('app_insurance', '[{"id":"old"}]')
   initializeData(); initializeData()
   const rooms = JSON.parse(localStorage.getItem('app_rooms')!)
   expect(rooms).toHaveLength(10)
-  expect(rooms[0]).toEqual({ id: 'custom', name: 'Minha sala' })
+  expect(rooms[0]).toMatchObject({ id: 'custom', name: 'Minha sala' })
   expect(rooms[1].archived).toBe(true)
   expect(localStorage.getItem('app_schedules')).toBe('[{"id":"saved"}]')
   expect(localStorage.getItem('app_insurance')).toBe('[{"id":"old"}]')

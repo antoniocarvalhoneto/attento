@@ -6,8 +6,9 @@ import { slotDate } from './dates'
 beforeEach(() => { createAuth().signIn('admin@demo.com', '123456'); readData() })
 
 test('preserva registros e migra datas antigas uma única vez', () => {
-  localStorage.setItem('app_schedules', JSON.stringify([{ id: 'old', week: 1, day: 2, time: '10:00', status: 'reservado' }]))
+  localStorage.setItem('app_schedules', JSON.stringify([{ id: 'old', week: 1, day: 2, time: '10:00', status: 'reservado', roomId: 'duna', unitId: 'horizonte', professionalId: null, userId: null, shift: '', value: 0, note: '' }]))
   expect(readData().schedules[0].date).toBe(slotDate(1, 2))
+  expect(localStorage.getItem('app_schema_version')).toBe('1')
   const persisted = localStorage.getItem('app_schedules')
   readData()
   expect(localStorage.getItem('app_schedules')).toBe(persisted)
@@ -43,8 +44,24 @@ test('pagamento grava data e usuário comum não altera cadastros nem acessa fin
 
 test.each(['app_schedules', 'app_financial_accounts', 'app_conveniences'])('exclusão de profissional preserva vínculos em %s', key => {
   for (const name of ['app_schedules', 'app_financial_accounts', 'app_conveniences']) localStorage.setItem(name, '[]')
-  localStorage.setItem(key, JSON.stringify([{ id: 'history', professionalId: 'reference_beatriz', date: '2020-01-01' }]))
+  const linkedRecord = key === 'app_schedules'
+    ? { id: 'history', professionalId: 'reference_beatriz', date: '2020-01-01', time: '10:00', status: 'reservado', roomId: 'duna', unitId: 'horizonte', userId: null, shift: '', value: 0, note: '' }
+    : key === 'app_financial_accounts'
+      ? { id: 'history', professionalId: 'reference_beatriz', description: 'Histórico', value: 0, dueDate: '2020-01-01', status: 'pendente', paymentDate: null }
+      : { id: 'history', professionalId: 'reference_beatriz', productId: 'coffee-capsule', quantity: 1, unitValue: 2, date: '2020-01-01', status: 'pendente' }
+  localStorage.setItem(key, JSON.stringify([linkedRecord]))
   expect(() => deleteRecord('professionals', 'reference_beatriz')).toThrow('vinculados')
+})
+
+test('rejeita registros incompatíveis sem sobrescrever dados e não aceita versão futura', () => {
+  localStorage.removeItem('app_schema_version')
+  localStorage.setItem('app_rooms', JSON.stringify([{ id: 'bad', name: 7 }]))
+  expect(() => readData()).toThrow('rooms são inválidos')
+  expect(localStorage.getItem('app_rooms')).toBe('[{"id":"bad","name":7}]')
+  expect(localStorage.getItem('app_schema_version')).toBeNull()
+  localStorage.setItem('app_rooms', '[]')
+  localStorage.setItem('app_schema_version', '2')
+  expect(() => readData()).toThrow('versão dos dados')
 })
 
 test('dados corrompidos interrompem leitura sem apagar o conteúdo original', () => {

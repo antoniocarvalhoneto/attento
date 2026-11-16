@@ -1,13 +1,12 @@
-import { KEYS, loadData, saveData } from './storage'
-import type { Professional, Room, Unit } from './models'
+import { assertSupportedStorageVersion, KEYS, loadCollection, loadData, saveData } from './storage'
 import { referenceProfessionals, referenceRooms, referenceUnits } from './attentoReference'
 
 export function initializeData() {
+  assertSupportedStorageVersion()
   if (!loadData('app_attento_reference_v1')) {
-    const units = loadData<Unit[]>(KEYS.units) || []
-    const rooms = loadData<Room[]>(KEYS.rooms) || []
-    const professionals = loadData<Professional[]>(KEYS.professionals) || []
-    if (![units, rooms, professionals].every(Array.isArray)) throw new Error('Cadastros inválidos. A importação foi interrompida.')
+    const units = loadCollection('units') || []
+    const rooms = loadCollection('rooms') || []
+    const professionals = loadCollection('professionals') || []
     if (!loadData('app_before_attento_reference')) saveData('app_before_attento_reference', { units, rooms, professionals })
     const merge = <T extends { id: string }>(current: T[], reference: T[]) => [...current, ...reference.filter(item => !current.some(existing => existing.id === item.id))]
     saveData(KEYS.units, merge(units, referenceUnits))

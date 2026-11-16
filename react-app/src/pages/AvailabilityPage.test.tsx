@@ -53,7 +53,7 @@ test('conflito surgido com modal aberto impede reserva na confirmação', async 
   await userEvent.selectOptions(screen.getByLabelText('Semana'), '1')
   await userEvent.selectOptions(screen.getByLabelText('Sala'), 'duna')
   await userEvent.click(screen.getAllByRole('button', { name: /Horário disponível/ })[0])
-  localStorage.setItem('app_schedules', JSON.stringify([{ id: 'other', roomId: 'duna', date: '2099-01-05', time: '08:00', status: 'reservado' }]))
+  localStorage.setItem('app_schedules', JSON.stringify([{ id: 'other', roomId: 'duna', unitId: 'horizonte', date: '2099-01-05', time: '08:00', status: 'reservado', professionalId: null, userId: null, shift: '', value: 0, note: '' }]))
   await userEvent.click(screen.getByRole('button', { name: 'Confirmar horário' }))
   expect(screen.getByRole('alert')).toHaveTextContent('indisponível')
   expect(readData().schedules).toHaveLength(1)

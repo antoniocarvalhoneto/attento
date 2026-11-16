@@ -1,8 +1,8 @@
 import { createAuth } from './auth'
 import { initializeData } from './seed'
-import { KEYS, loadData, saveData, uid } from './storage'
+import { KEYS, isSettings, loadCollection, loadData, saveData, uid, upgradeStorageSchema } from './storage'
 import { dateKey, migrateSchedules, slotUnavailableReason } from './dates'
-import type { Collections, Schedule, Settings } from './models'
+import type { Collections, Schedule } from './models'
 import { CONVENIENCE_PRODUCTS } from './models'
 import { fixedSchedules, hasFixedLink } from './attentoReference'
 
@@ -12,8 +12,8 @@ export function requireUser(admin = false) {
   return user
 }
 export function readCollection<K extends keyof Collections>(key: K): Collections[K] {
-  const records = loadData<Collections[K]>(KEYS[key])
-  if (!Array.isArray(records)) throw new Error('Não foi possível ler os registros. Verifique o armazenamento.')
+  const records = loadCollection(key)
+  if (!records) throw new Error('Não foi possível ler os registros. Verifique o armazenamento.')
   return records
 }
 export function readData(): Collections {
@@ -21,9 +21,20 @@ export function readData(): Collections {
   initializeData()
   const schedules = readCollection('schedules')
   if (schedules.some(item => !item.date)) saveData(KEYS.schedules, migrateSchedules(schedules))
-  return { units: readCollection('units'), rooms: readCollection('rooms'), professionals: readCollection('professionals'), schedules: readCollection('schedules'), financial: requireUser().role === 'admin' ? readCollection('financial') : [], conveniences: requireUser().role === 'admin' ? readCollection('conveniences') : [] }
+  const data = { units: readCollection('units'), rooms: readCollection('rooms'), professionals: readCollection('professionals'), schedules: readCollection('schedules'), financial: readCollection('financial'), conveniences: readCollection('conveniences') }
+  readSettings()
+  upgradeStorageSchema(() => {
+    for (const key of Object.keys(KEYS).filter(key => key !== 'settings') as (keyof Collections)[]) readCollection(key)
+    readSettings()
+  })
+  return { ...data, financial: requireUser().role === 'admin' ? data.financial : [], conveniences: requireUser().role === 'admin' ? data.conveniences : [] }
 }
-export function readSettings() { return loadData<Settings>(KEYS.settings) || {} }
+export function readSettings() {
+  const settings = loadData<unknown>(KEYS.settings)
+  if (settings === null) return {}
+  if (!isSettings(settings)) throw new Error('As configurações salvas são inválidas. O conteúdo original foi preservado.')
+  return settings
+}
 type Editable = 'rooms' | 'professionals' | 'financial' | 'conveniences'
 export function saveRecord<K extends Editable>(key: K, record: Collections[K][number]) {
   requireUser(true)
