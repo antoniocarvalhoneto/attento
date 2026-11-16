@@ -70,9 +70,11 @@ Uma falha de atualização em segundo plano conserva os dados anteriores e os ra
 | --- | --- |
 | `storage.KEYS` | Define as coleções, incluindo app_conveniences; app_insurance não é reinterpretada. |
 | `loadData` | Lê e interpreta JSON; propaga falhas em vez de substituir conteúdo inválido. |
+| `loadCollection` / `isCollection` | Validam a forma e os campos de cada coleção antes de expor dados tipados; IDs duplicados e registros incompatíveis causam erro sem apagar o original. |
 | `saveData` | Grava JSON e transforma falhas de armazenamento em mensagem para o formulário. |
 | `uid` | Gera identificadores com UUID. |
 | `initializeData` | Importa os cadastros de referência uma vez, preserva registros existentes e inicia contas/consumos/reservas avulsas vazios. |
+| `upgradeStorageSchema` | Registra a versão do formato em app_schema_version somente depois de validar dados existentes; versões futuras incompatíveis interrompem a leitura sem iniciar a importação de referências. |
 | `requireUser(admin)` | Verifica sessão e, quando solicitado, perfil administrativo. |
 | `readCollection` | Lê uma coleção e exige um array válido. |
 | `readData` | Verifica sessão, inicializa coleções, migra datas antigas e lê o conjunto. Contas e conveniências não são retornados ao usuário comum. |
@@ -85,6 +87,8 @@ Uma falha de atualização em segundo plano conserva os dados anteriores e os ra
 Datas antigas em semana/dia são fixadas usando a semana do primeiro acesso após a migração. Uma vez datadas, não são deslocadas novamente. Coleções ausentes recebem seed; coleções vazias são preservadas.
 
 O armazenamento é separado por origem (protocolo, host e porta). A leitura e a gravação locais não constituem uma transação entre abas; uso multiusuário real exige backend.
+
+Em Configurações, somente o administrador pode exportar ou mesclar um backup JSON. O arquivo contém as seis coleções de negócio e as preferências, mas não contém usuários nem sessão. A importação valida o arquivo inteiro antes de gravar, mantém registros locais ausentes no backup e substitui pelo registro importado quando os IDs coincidem. Se uma gravação falha, tenta restaurar todas as chaves anteriores e informa se a restauração também falhar.
 
 ## 5. Datas e contato
 
@@ -158,6 +162,8 @@ O dashboard prioriza a agenda: data e reservas restantes de hoje, ação de rese
 Sem edição em andamento, o telefone acompanha a leitura atual após alterações em outra aba. Ao começar a digitar, o rascunho local tem prioridade e não é substituído por atualizações de fundo. Salvar com sucesso encerra o rascunho e retoma a sincronização.
 
 `PageData` reúne coleções e configurações numa leitura protegida por `Page`. Configurações, confirmação de reserva e agenda pessoal usam essa leitura em vez de acessar o armazenamento durante a renderização. Se uma atualização falhar, conservam a última leitura válida e mostram o aviso, inclusive quando o JSON de configurações estiver corrompido.
+
+`createBackup` exporta os dados locais validados; `parseBackup` verifica formato, versão, preferências e cada coleção. `mergeBackup` valida a sessão administrativa, mescla por ID, preserva usuários/sessão e tenta reverter alterações parciais em caso de falha de armazenamento.
 
 `Modal` usa portal React fora da raiz da aplicação. Seu efeito foca o primeiro campo, bloqueia rolagem e torna o fundo inerte. O evento de teclado mantém Tab dentro do diálogo e fecha com Escape. Clique no fundo também fecha. A limpeza restaura o estado anterior e o foco se o elemento ainda existir.
 

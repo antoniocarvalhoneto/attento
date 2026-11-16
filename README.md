@@ -52,6 +52,7 @@ Os textos e estados vazios indicam a próxima ação: criar um cadastro, rever f
 - Conveniências com catálogo de produtos, quantidade, total calculado e pagamento.
 - Relatórios financeiros com exportação CSV da seleção filtrada.
 - Tema claro/escuro, conta e contato da unidade.
+- Backup local JSON para exportar e mesclar os dados entre navegadores/origens.
 - Navegação por hash, histórico e links diretos.
 - Modais React com teclado, contenção de foco e restauração ao fechar.
 - Tratamento de falhas de armazenamento sem fechar formulários nem confirmar gravações malsucedidas.
@@ -83,6 +84,8 @@ A pasta `conveniencias2/` permanece como material anterior fora da aplicação e
 As coleções locais são: `app_users`, `app_session`, `app_units`, `app_rooms`, `app_professionals`, `app_schedules`, `app_financial_accounts`, `app_conveniences` e `app_settings`. A antiga `app_insurance` permanece armazenada, sem uso pela interface.
 
 A migração não limpa cadastros. Novas instalações recebem salas/profissionais das referências e listas vazias de reservas avulsas, contas e consumos. Reservas antigas que usam semana/dia são convertidas uma vez para uma data fixa, tomando a semana do primeiro acesso como referência. Dados corrompidos causam erro de leitura e não são substituídos silenciosamente.
+
+As coleções são validadas em tempo de execução e a versão do formato fica registrada em `app_schema_version`. Em Configurações, o administrador pode exportar um arquivo JSON e mesclar um backup validado: registros com o mesmo ID são atualizados pelos dados importados e registros locais sem correspondência são preservados. Usuários e sessão não entram no arquivo; a restauração não altera o login atual.
 
 O armazenamento depende de **protocolo, host e porta**: mudar de `localhost:8080` para `127.0.0.1:5173` não transporta os dados. Para reutilizar os dados anteriores, a aplicação precisa ser servida na mesma origem. Nenhuma cópia entre origens é automática.
 
