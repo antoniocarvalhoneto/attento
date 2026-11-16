@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  react-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: react-app/package-lock.json
+      - run: npm ci
+        working-directory: react-app
+      - run: npm test
+        working-directory: react-app
+      - run: npm run lint
+        working-directory: react-app
+      - run: npm run build
+        working-directory: react-app
