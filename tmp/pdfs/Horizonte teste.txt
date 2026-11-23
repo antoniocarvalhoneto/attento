@@ -1,0 +1,57 @@
+
+--- PAGE 1 ---
+                                                                                                                   SALA DUNA
+                                                SEGUNDA                             TERÇA                              QUARTA                              QUINTA                             SEXTA                             SÁBADO
+                        08h
+                        09h
+                        10h
+MANHÃ 300,00            11h
+
+                        12h
+                        13h
+                        14h                                                         BEATRIZ                                                                 JOSÉ
+TARDE 330,00            15h                                                         BEATRIZ                                                                 JOSÉ
+                        16h                                                         BEATRIZ                                                                 JOSÉ
+                        17h                                                         BEATRIZ                                                                 JOSÉ
+                        18h                                                                                                                  JOSÉ - HORA EXTRA FIXA
+NOITE 300,00            19h
+                        20h
+                        21h
+
+
+                                                                                                        TURNOS FIXOS | SALA MARÉ
+                                                SEGUNDA                             TERÇA                              QUARTA                              QUINTA                             SEXTA                             SÁBADO
+                        08h                                                                                           MARLENE                            MARLENE
+                        09h                                                                                           MARLENE                            MARLENE
+MANHÃ 300,00            10h                                                                                           MARLENE                            MARLENE
+                        11h                                                                                           MARLENE                            MARLENE
+                        12h                                                                                  MARLENE-HORA EXTRA FIXA            MARLENE-HORA EXTRA FIXA
+                        13h                                                                                  MARLENE-HORA EXTRA FIXA            MARLENE-HORA EXTRA FIXA
+                        14h                                                                                           MARLENE                            MARLENE
+TARDE 330,00            15h                                                                                           MARLENE                            MARLENE
+                        16h                                                                                           MARLENE                            MARLENE
+                        17h                                                                                           MARLENE                            MARLENE
+                        18h                                                                                        FELIPE SANTOS
+NOITE 300,00            19h                                                                                        FELIPE SANTOS
+                        20h                                                                                        FELIPE SANTOS
+                        21h                                                                                        FELIPE SANTOS
+
+
+                                                                                                                  SALA COSTA
+                                                SEGUNDA                             TERÇA                              QUARTA                              QUINTA                             SEXTA                             SÁBADO
+                        08h                      BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ
+                        09h                      BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ
+MANHÃ 300,00            10h                      BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ
+                        11h                      BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ                            BEATRIZ
+                        12h                                                                                                                                                            MARLENE- HORA FIXA
+                        13h
+
+--- PAGE 2 ---
+                        14h                        JOSÉ                              BEATRIZ                            BEATRIZ                             BIANCA                             MARLENE
+TARDE 330,00            15h                        JOSÉ                              BEATRIZ                            BEATRIZ                             BIANCA                             MARLENE
+                        16h                        JOSÉ                              BEATRIZ                            BEATRIZ                             BIANCA                             MARLENE
+                        17h                        JOSÉ                              BEATRIZ                            BEATRIZ                             BIANCA                             MARLENE
+                        18h                        JOSÉ
+NOITE 300,00            19h                        JOSÉ
+                        20h                        JOSÉ
+                        21h                        JOSÉ

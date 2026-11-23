@@ -1,0 +1,45 @@
+
+--- PAGE 1 ---
+             Cápsula de Café - R$2                                                       Cappuccino -  R$40                                                                   Biscotos  - R$2
+
+Profissional  Quantidade         Data           Valor                     Profissional   Quantidade        Data           Valor                     Profissional   Quantidade         Data          Data           Valor
+   Josy             2           15/07         R$ 4,00                      Elisangela         1            03/07        R$ 5,00                      Elisangela          2                          07/07         R$ 4,00
+   Josy             3           22/07         R$ 6,00                      Elisangela         1             10/         R$ 5,00                        Beatriz           5                          07/07        R$ 10,00
+   Josy             1           24/07         R$ 2,00                      Elisangela         1            17/07        R$ 5,00                        Beatriz           2                          14/07         R$:4,00
+   Josy             1           27/07         R$ 2,00                        Jailton          1                         R$ 5,00                      Elisangela          2                          30/07         R$ 4,00
+Elisangela          2           28/07         R$ 4,00                        Jailton          1            20/07        R$ 5,00                        Beatriz           1                          07/08         R$ 2,00
+Elisangela          1           28/07         R$ 2,00                     Mariana psi         1            31/07        R$ 5,00
+Elisangela          2           30/07         R$ 4,00                        Jailton          1            31/07        R$ 5,00
+Madalena            5           30/07        R$ 10,00                        Jailton          1            07/08        R$ 5,00
+  Felipe                  10    30/07        R$ 20,00                        Jailton          2            13/08        R$ 10,00
+Mariana psi         1           31/07         R$ 2,00
+   Josy             1           31/07         R$ 2,00
+Elisangela          3           06/08         R$ 6,00
+   Josy             1           06/08         R$ 2,00
+Madalena            3           10/08         R$ 6,00
+Elisangela          1           13/08         R$ 2,00
+Madalena            2           17/08         R$ 4,00
+ Marilene           1           17/08         R$ 2,00
+ Marilene           2           18/08         R$ 4,00
+Elisangela          4           20/08         R$ 8,00
+
+
+             Caixa de Café - R$40                                               Barra de Proteína - Janeiro - R$6                                                      Chocolate - Janeiro - R$2
+
+Profissional  Quantidade         Data           Valor                     Profissional   Quantidade        Data           Valor                     Profissional   Quantidade         Data          Data           Valor
+  Jailton           1            ?/02          R$40                          Pedro            5            14/01          R$30                          ANE              4           28/01
+ Marilene           1           30/04          R$40                          Pedro            1            15/01          R$6                           ANE              6           06/02
+ Marilene           1           17/06        R$ 40,00                        Pedro            5            28/01                                       Beatriz           2           19/03
+                                                                              ANE             5            06/02                                        ANE              3           28/05
+                                                                              ANE             1            07/04                                        ANE              1           26/06
+                                                                             Pedro            1            28/04          R$6                          Beatriz           2                          16/07         R$ 4,00
+                                                                              ANE             1            25/05        R$ 6,00
+
+
+
+
+
+
+
+
+                                                                                                                      SOMA(I
