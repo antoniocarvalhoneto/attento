@@ -38,7 +38,7 @@ function Availability({ data, refresh, user }: { data: PageData; refresh(): void
       <button className="btn btn-ghost btn-sm" onClick={() => { setUnit('all'); setRoom('all') }}>Limpar filtros de sala</button>
     </div>
     <p className="text-muted">Manhã 08–12h · Tarde 14–18h · Noite 18–22h. Horas de 12–14h na visualização por hora. Sábado: manhã. A grade fixa se repete nos meses seguintes.</p>
-    <div className="agenda-legend"><span>Livre: selecione para reservar</span><span>Fixo: ocupação da planilha</span><span>Reservado: alocação avulsa</span></div>
+    <div className="agenda-legend"><span>Livre: selecione para reservar</span><span>Fixo: ocupação recorrente</span><span>Reservado: alocação avulsa</span></div>
     {!rooms.length && <div className="empty-state"><p>Nenhuma sala encontrada com os filtros atuais.</p></div>}
     {monday && rooms.map(room => <section className="section" key={room.id}>
       <div className="section-head"><h2>{room.name} <span className="text-muted">— {nameOf(data.units, room.unitId)}</span></h2></div>
@@ -62,12 +62,14 @@ function Availability({ data, refresh, user }: { data: PageData; refresh(): void
   </>
 }
 function ReserveDialog({ data, slot, user, onClose, onSaved }: { data: Collections; slot: Slot; user: User; onClose(): void; onSaved(): void }) {
+  const [fixed, setFixed] = useState(false), [repeatUntil, setRepeatUntil] = useState(() => weekDay(slot.date, 28))
   const [professionalId, setProfessional] = useState(''), [value, setValue] = useState('0'), [note, setNote] = useState(''), [error, setError] = useState('')
   const admin = user.role === 'admin'
   const shift = shifts.find(item => item.time === slot.time && item.endTime === slot.endTime)?.name || 'Hora avulsa'
-  return <Modal title={admin ? 'Alocar profissional' : 'Selecionar horário'} onClose={onClose}><form onSubmit={event => { event.preventDefault(); try { reserveSlot({ ...slot, professionalId, value: Number(value), shift, note }); onSaved() } catch (failure) { setError((failure as Error).message) } }}><div className="modal-body">
+  return <Modal title={admin ? 'Alocar profissional' : 'Selecionar horário'} onClose={onClose}><form onSubmit={event => { event.preventDefault(); try { reserveSlot({ ...slot, professionalId, value: Number(value), shift, note, ...(admin && fixed ? { repeatUntil } : {}) }); onSaved() } catch (failure) { setError((failure as Error).message) } }}><div className="modal-body">
     <p>{nameOf(data.rooms, slot.roomId)} · {displayDate(slot.date)} · {slot.time}–{slot.endTime} · {shift}</p>
     {admin ? <><Select label="Profissional" required value={professionalId} onChange={setProfessional}><option value="">Selecione</option><Options items={data.professionals.filter(item => item.status === 'ativo')} /></Select><Field label="Valor combinado (R$)" type="number" min="0" step="0.01" value={value} onChange={event => setValue(event.target.value)} /><p className="text-muted">Zero indica valor ainda não definido. A reserva não gera uma conta automaticamente.</p><Field label="Observação" value={note} onChange={event => setNote(event.target.value)} /></> : <p>Reserva vinculada à sua conta. Valor a combinar com a unidade.</p>}
+    {admin && <><label><input type="checkbox" checked={fixed} onChange={event => setFixed(event.target.checked)} /> Fixo — repetir semanalmente</label>{fixed && <><Field label="Repetir até" type="date" required min={weekDay(slot.date, 7)} max={weekDay(slot.date, 366)} value={repeatUntil} onChange={event => setRepeatUntil(event.target.value)} /><p className="text-muted">Repete no mesmo dia da semana, sala e horário, até a data escolhida (máximo de um ano). O valor informado é por ocorrência. Se houver conflito, nenhuma reserva da série será salva.</p></>}</>}
     {error && <p role="alert">{error}</p>}
   </div><FormActions onClose={onClose} label={admin ? 'Confirmar alocação' : 'Confirmar horário'} /></form></Modal>
 }

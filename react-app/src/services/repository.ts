@@ -1,7 +1,7 @@
 import { createAuth } from './auth'
 import { initializeData } from './seed'
 import { KEYS, isSettings, loadCollection, loadData, saveData, uid, upgradeStorageSchema } from './storage'
-import { dateKey, migrateSchedules, slotUnavailableReason } from './dates'
+import { dateKey, migrateSchedules, slotUnavailableReason, weekDay } from './dates'
 import type { Collections, Schedule } from './models'
 import { CONVENIENCE_PRODUCTS } from './models'
 import { fixedSchedules, hasFixedLink } from './attentoReference'
@@ -79,8 +79,9 @@ export function markPaid(key: 'financial' | 'conveniences', id: string) {
     saveRecord(key, { ...item, status: 'pago' })
   }
 }
-export function reserveSlot(input: Pick<Schedule, 'roomId' | 'date' | 'time'> & Partial<Pick<Schedule, 'professionalId' | 'value' | 'note' | 'shift' | 'endTime'>>) {
+export function reserveSlot(input: Pick<Schedule, 'roomId' | 'date' | 'time'> & Partial<Pick<Schedule, 'professionalId' | 'value' | 'note' | 'shift' | 'endTime'>> & { repeatUntil?: string }) {
   const user = requireUser()
+  if (input.repeatUntil !== undefined) requireUser(true)
   const data = readData()
   const room = data.rooms.find(item => item.id === input.roomId)
   const reason = slotUnavailableReason(room, [...data.schedules, ...fixedSchedules(input.date.slice(0, 7))], input.date, input.time, new Date(), input.endTime)
@@ -91,6 +92,17 @@ export function reserveSlot(input: Pick<Schedule, 'roomId' | 'date' | 'time'> & 
   const value = user.role === 'admin' ? Number(input.value || 0) : 0
   if (!Number.isFinite(value) || value < 0) throw new Error('Informe um valor válido.')
   const item: Schedule = { id: uid('sch'), date: input.date, time: input.time, endTime: input.endTime, roomId: room.id, unitId: room.unitId, professionalId: professional?.id || null, userId: user.role === 'user' ? user.id : null, shift: input.shift || '', value, note: input.note?.trim() || '', status: 'reservado' }
-  saveData(KEYS.schedules, [...data.schedules, item])
+  const items = [item]
+  if (input.repeatUntil !== undefined) {
+    const until = input.repeatUntil
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || dateKey(new Date(until + 'T00:00:00')) !== until || until < weekDay(input.date, 7) || until > weekDay(input.date, 366)) throw new Error('Escolha uma data final entre uma semana e um ano após o início.')
+    item.fixed = true
+    for (let date = weekDay(input.date, 7); date <= until; date = weekDay(date, 7)) {
+      const conflict = slotUnavailableReason(room, [...data.schedules, ...fixedSchedules(date.slice(0, 7))], date, input.time, new Date(), input.endTime)
+      if (conflict) throw new Error(`${date.split('-').reverse().join('/')}: ${conflict} Nenhuma reserva da série foi salva.`)
+      items.push({ ...item, id: uid('sch'), date })
+    }
+  }
+  saveData(KEYS.schedules, [...data.schedules, ...items])
   return item
 }

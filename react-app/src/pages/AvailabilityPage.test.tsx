@@ -35,6 +35,8 @@ test('falha ao salvar mantém formulário e permite nova tentativa', async () =>
   await userEvent.selectOptions(screen.getByLabelText('Sala'), 'duna')
   await userEvent.click(screen.getAllByRole('button', { name: /Horário disponível/ })[0])
   await userEvent.selectOptions(screen.getByLabelText('Profissional'), 'reference_beatriz')
+  await userEvent.click(screen.getByRole('checkbox', { name: /Fixo/ }))
+  expect(screen.getByLabelText('Repetir até')).toHaveValue('2099-02-02')
   const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota') })
   await userEvent.click(screen.getByRole('button', { name: 'Confirmar alocação' }))
   expect(screen.getByRole('alert')).toHaveTextContent('Não foi possível salvar')
@@ -42,7 +44,8 @@ test('falha ao salvar mantém formulário e permite nova tentativa', async () =>
   write.mockRestore()
   await userEvent.click(screen.getByRole('button', { name: 'Confirmar alocação' }))
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  expect(readData().schedules).toHaveLength(1)
+  expect(readData().schedules).toHaveLength(5)
+  expect(readData().schedules.every(item => item.fixed)).toBe(true)
 })
 
 test('conflito surgido com modal aberto impede reserva na confirmação', async () => {

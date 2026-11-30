@@ -5,6 +5,27 @@ import { slotDate } from './dates'
 
 beforeEach(() => { createAuth().signIn('admin@demo.com', '123456'); readData() })
 
+test('reserva fixa semanal cruza meses e bloqueia conflitos sem salvar parcialmente', () => {
+  const input = { roomId: 'duna', date: '2099-01-05', time: '08:00', endTime: '09:00', professionalId: 'reference_beatriz', repeatUntil: '2099-02-02' }
+  reserveSlot(input)
+  const saved = readData().schedules
+  expect(saved.map(item => item.date)).toEqual(['2099-01-05', '2099-01-12', '2099-01-19', '2099-01-26', '2099-02-02'])
+  expect(saved.every(item => item.fixed && item.professionalId === input.professionalId)).toBe(true)
+  localStorage.setItem('app_schedules', JSON.stringify([saved[2]]))
+  expect(() => reserveSlot(input)).toThrow('19/01/2099')
+  expect(readData().schedules).toHaveLength(1)
+})
+
+test('reserva fixa exige administrador e uma data final valida', () => {
+  const input = { roomId: 'duna', date: '2099-01-05', time: '08:00', professionalId: 'reference_beatriz' }
+  for (const repeatUntil of ['', '2099-02-30', '2099-01-06', '2101-01-05']) {
+    expect(() => reserveSlot({ ...input, repeatUntil })).toThrow('data final')
+  }
+  expect(readData().schedules).toHaveLength(0)
+  createAuth().signIn('usuario@demo.com', '123456')
+  expect(() => reserveSlot({ ...input, repeatUntil: '2099-02-02' })).toThrow('Acesso')
+})
+
 test('preserva registros e migra datas antigas uma única vez', () => {
   localStorage.setItem('app_schedules', JSON.stringify([{ id: 'old', week: 1, day: 2, time: '10:00', status: 'reservado', roomId: 'duna', unitId: 'horizonte', professionalId: null, userId: null, shift: '', value: 0, note: '' }]))
   expect(readData().schedules[0].date).toBe(slotDate(1, 2))
